@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ярік Наєбурня — пригін авто</title>
+  <meta name="description" content="Пригін авто з Європи та США: каталог, калькулятор розмитнення, заявка.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="wrap header__row">
+      <a href="#top" class="logo" data-brand></a>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">☰</button>
+      <nav class="nav" id="nav">
+        <a href="#founder">Засновник</a>
+        <a href="#services">Послуги</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#calc">Калькулятор</a>
+        <a href="#steps">Як працюємо</a>
+        <a href="#faq">Питання</a>
+        <a href="#contact" class="btn btn--small">Заявка</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Пригін авто з Європи та США</p>
+        <h1>Твоя тачка їде до тебе</h1>
+        <p class="lead">Підбір, перевірка, доставка, розмитнення та реєстрація. Усі витрати видно ще до купівлі.</p>
+        <div class="actions">
+          <a href="#calc" class="btn">Порахувати розмитнення</a>
+          <a href="#catalog" class="btn btn--ghost">Дивитись авто</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="founder" class="section founder-sec">
+      <div class="wrap founder-grid">
+        <div class="founder-photo-wrap">
+          <img src="img/yarik.jpg" alt="Ярік Наєбурня — засновник компанії" class="founder-photo">
+          <div class="neon-sign" aria-hidden="true">ЯРІК НАЄБУРНЯ</div>
+        </div>
+
+        <div class="founder-info">
+          <span class="founder-badge">ЗАСНОВНИК КОМПАНІЇ</span>
+          <h2>Ярік Наєбурня</h2>
+          <p class="founder-sub">Особисто гарантую якість, прозорість та чесний пригін без прихованих платежів.</p>
+
+          <blockquote class="founder-quote">
+            Приганяю авто з Європи та США як для себе. Повний супровід: від перевірки на аукціоні до ключів у Львові. Калькулятор на сайті рахує кожну гривню відразу — переконайся сам.
+          </blockquote>
+
+          <div class="founder-actions">
+            <a href="#contact" class="btn">Зв'язатися особисто</a>
+            <div class="founder-contact-pill">
+              <span class="founder-avatar-mini">ЯН</span>
+              <div>
+                <small>Телефон / Telegram</small>
+                <strong data-phone>+380 (67) 123-45-67</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section section--alt">
+      <div class="wrap">
+        <h2>Що робимо</h2>
+        <div class="grid">
+          <article class="card"><h3>Підбір</h3><p>Шукаємо варіанти під бюджет на аукціонах і майданчиках.</p></article>
+          <article class="card"><h3>Перевірка</h3><p>VIN, історія ДТП, пробіг, огляд перед оплатою.</p></article>
+          <article class="card"><h3>Доставка</h3><p>Автовозом з Європи або морем зі США.</p></article>
+          <article class="card"><h3>Оформлення</h3><p>Митниця, сертифікація, реєстрація.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" class="section">
+      <div class="wrap">
+        <h2>Каталог</h2>
+        <p class="muted">Приклади варіантів. Ціни орієнтовні, без доставки та розмитнення.</p>
+        <div class="filters" id="filters">
+          <button class="chip is-active" data-filter="all">Всі</button>
+          <button class="chip" data-filter="petrol">Бензин</button>
+          <button class="chip" data-filter="diesel">Дизель</button>
+          <button class="chip" data-filter="hybrid">Гібрид</button>
+          <button class="chip" data-filter="electric">Електро</button>
+        </div>
+        <div class="grid" id="cars"></div>
+      </div>
+    </section>
+
+    <section id="calc" class="section section--alt">
+      <div class="wrap">
+        <div class="calc-head">
+          <h2>Калькулятор</h2>
+          <div class="calc-actions">
+            <button type="button" class="calc-action-btn" id="btnRecalc">↻ Перерахувати</button>
+            <button type="button" class="calc-action-btn" id="btnClear">🗑 Очистити</button>
+          </div>
+        </div>
+
+        <form id="calcForm" class="la-calc">
+          <div class="la-grid">
+            <!-- Колонка 1: Параметри авто -->
+            <div class="la-col card">
+              <label class="la-field">
+                <span>Авто з каталогу (швидке заповнення)</span>
+                <select name="car"><option value="">Власні параметри</option></select>
+              </label>
+
+              <label class="la-field">
+                <span>Порт прибуття / Регіон</span>
+                <select name="port">
+                  <option value="klaipeda" selected>КЛАЙПЕДА</option>
+                  <option value="bremerhaven">БРЕМЕРХАФЕН</option>
+                  <option value="eu">ЄВРОПА (АВТОВОЗ)</option>
+                </select>
+              </label>
+
+              <label class="la-field">
+                <span>Тип кузова</span>
+                <select name="body">
+                  <option value="crossover" selected>КРОСОВЕР</option>
+                  <option value="sedan">СЕДАН</option>
+                  <option value="hatchback">ХЕТЧБЕК</option>
+                  <option value="wagon">УНІВЕРСАЛ</option>
+                </select>
+              </label>
+
+              <label class="la-field">
+                <span>Тип пального</span>
+                <select name="fuel">
+                  <option value="petrol" selected>БЕНЗИН</option>
+                  <option value="diesel">ДИЗЕЛЬ</option>
+                  <option value="hybrid">ГІБРИД</option>
+                  <option value="electric">ЕЛЕКТРО</option>
+                </select>
+              </label>
+
+              <label class="la-field">
+                <span>Рік випуску</span>
+                <input type="number" name="year" min="1990" max="2026" value="2020" required>
+              </label>
+
+              <label class="la-field" data-for="engine">
+                <span>Об'єм двигуна, л</span>
+                <input type="number" name="volume" min="0.1" max="10" step="0.1" value="2">
+              </label>
+
+              <label class="la-field" data-for="electric" hidden>
+                <span>Ємність батареї, кВт·год</span>
+                <input type="number" name="battery" min="1" value="60">
+              </label>
+
+              <label class="la-field">
+                <span>Ставка на аукціоні / Ціна, $</span>
+                <input type="number" name="price" min="1" value="3000" required>
+              </label>
+            </div>
+
+            <!-- Колонка 2: Аукціон та логістика -->
+            <div class="la-col card">
+              <div class="la-row-select">
+                <div>
+                  <small class="la-sub">Аукціонний збір</small>
+                  <select name="auction">
+                    <option value="iaai" selected>IAAI</option>
+                    <option value="copart">COPART</option>
+                    <option value="manheim">MANHEIM</option>
+                  </select>
+                </div>
+                <span class="la-badge" id="valAuction">740$</span>
+              </div>
+
+              <div class="la-row-select">
+                <div>
+                  <small class="la-sub">Доставка по США</small>
+                  <select name="usaLocation">
+                    <option value="445" selected>TAUNTON (MA)</option>
+                    <option value="350">NEWARK (NJ)</option>
+                    <option value="580">ATLANTA (GA)</option>
+                    <option value="790">LOS ANGELES (CA)</option>
+                    <option value="0">Без доставки по США (Європа)</option>
+                  </select>
+                </div>
+                <span class="la-badge" id="valUsaDelivery">445$</span>
+              </div>
+
+              <div class="la-row-select">
+                <div>
+                  <small class="la-sub">Документи на експорт авто</small>
+                  <select name="docsType">
+                    <option value="150" selected>ВІДКРИТІ ШТАТИ</option>
+                    <option value="250">ЗАКРИТІ ШТАТИ</option>
+                    <option value="50">ЄВРОПЕЙСЬКІ ДОКУМЕНТИ</option>
+                  </select>
+                </div>
+                <span class="la-badge" id="valDocs">150$</span>
+              </div>
+
+              <div class="la-line">
+                <span>Доставка з США - New York, NY</span>
+                <span class="la-badge" id="valSeaDelivery">950$</span>
+              </div>
+
+              <div class="la-line">
+                <span>Вигрузка з порту Клайпеда</span>
+                <span class="la-badge" id="valPortUnload">400$</span>
+              </div>
+
+              <div class="la-line">
+                <span>Доставка Клайпеда - Львів</span>
+                <span class="la-badge" id="valEuTruck">900$</span>
+              </div>
+
+              <div class="la-line">
+                <span>Доставка на митницю</span>
+                <span class="la-badge" id="valCustomsDelivery">80$</span>
+              </div>
+            </div>
+
+            <!-- Колонка 3: Митниця, послуги та перемикачі -->
+            <div class="la-col card">
+              <div class="la-line">
+                <span>Проходження кордону та залучення спец. транспорту</span>
+                <span class="la-badge" id="valBorder">110$</span>
+              </div>
+
+              <div class="la-line">
+                <span>Акциз</span>
+                <span class="la-badge" id="valExcise">549$</span>
+              </div>
+
+              <div class="la-line">
+                <span>Ввізне мито</span>
+                <span class="la-badge" id="valDuty">539$</span>
+              </div>
+
+              <div class="la-line">
+                <span>ПДВ</span>
+                <span class="la-badge" id="valVat">1296$</span>
+              </div>
+
+              <div class="la-line">
+                <span>Брокерські послуги</span>
+                <span class="la-badge" id="valBroker">250$</span>
+              </div>
+
+              <div class="la-line">
+                <span>Комісія компанії</span>
+                <span class="la-badge" id="valCommission">600$</span>
+              </div>
+
+              <div class="la-line">
+                <label class="la-switch-label" for="toggleInsurance">
+                  <span>Страхування</span>
+                  <input type="checkbox" id="toggleInsurance" name="insurance" checked class="la-switch-input">
+                  <span class="la-switch"></span>
+                </label>
+                <span class="la-badge" id="valInsurance">37$</span>
+              </div>
+
+              <div class="la-line">
+                <label class="la-switch-label" for="toggleDiscount">
+                  <span>Знижка (+300$)</span>
+                  <input type="checkbox" id="toggleDiscount" name="discount" class="la-switch-input">
+                  <span class="la-switch"></span>
+                </label>
+                <span class="la-badge" id="valDiscount">300$</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Помаранчевий банер підсумку -->
+          <div class="la-banner" aria-live="polite">
+            <div class="la-banner__info">
+              <h3>Всього ціна з доставкою:</h3>
+              <p>Підсумкова вартість складається з вартості лота (включаючи збори і комісії), доставки авто до порту країни призначення і розмитнення. Розрахунки є попередніми. Напишіть нам для отримання точного прорахунку.</p>
+              <p class="la-banner__note">*Ціна за доставку одного авто з США вказана при умові, що в контейнері 4 автомобілі. Якщо в контейнері 3 авто, відповідно вартість за місце в контейнері буде збільшена.</p>
+
+              <div class="la-pills">
+                <label class="la-pill is-checked" id="pillSwift">
+                  <input type="checkbox" name="swift" checked>
+                  <span class="la-pill__check">✓</span>
+                  <span>Комісія за переказ коштів в США</span>
+                  <span class="la-pill__price" id="valSwift">37$</span>
+                </label>
+
+                <label class="la-pill" id="pillDiscount">
+                  <input type="checkbox" id="pillDiscountInput">
+                  <span class="la-pill__check">✓</span>
+                  <span>Знижка (+300$)</span>
+                  <span class="la-pill__price">300$</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="la-banner__total">
+              <div class="la-total-box" id="totalPriceBox">10 084$</div>
+            </div>
+          </div>
+
+          <div class="la-cta-row">
+            <a href="#contact" class="btn la-btn-cta" id="btnWantCar">Хочу таке авто!</a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="steps" class="section">
+      <div class="wrap">
+        <h2>Як працюємо</h2>
+        <ol class="steps">
+          <li><b>Заявка</b> — бюджет, марка, побажання.</li>
+          <li><b>Договір</b> — фіксуємо послуги та вартість.</li>
+          <li><b>Підбір і перевірка</b> — показуємо звіт по кожному авто.</li>
+          <li><b>Купівля</b> — оплата за інвойсом продавця.</li>
+          <li><b>Доставка та митниця</b> — повідомляємо про кожен етап.</li>
+          <li><b>Видача</b> — авто, документи, реєстрація.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="faq" class="section section--alt">
+      <div class="wrap">
+        <h2>Часті питання</h2>
+        <details><summary>Скільки чекати авто?</summary><p>Залежить від країни та маршруту. З Європи зазвичай швидше, ніж зі США. Точний строк прописуйте в договорі.</p></details>
+        <details><summary>Що таке EUR.1?</summary><p>Сертифікат походження товару з ЄС. З ним ввізне мито 0%, акциз і ПДВ лишаються.</p></details>
+        <details><summary>Що ще платити після митниці?</summary><p>Сертифікацію, реєстрацію та збір до Пенсійного фонду (для електромобілів 0%).</p></details>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="wrap">
+        <h2>Залишити заявку</h2>
+        <form id="leadForm" class="card form form--narrow">
+          <label>Ім'я <input name="name" required></label>
+          <label>Телефон <input name="phone" type="tel" required></label>
+          <label>Яке авто шукаєте <textarea name="wish" rows="4" id="wish"></textarea></label>
+          <button class="btn" type="submit">Надіслати листом</button>
+          <p class="muted small">Відкриється ваша поштова програма з готовим листом.</p>
+        </form>
+        <p id="contacts"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">© <span id="year"></span> <span data-brand></span> · Демо-проєкт</div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/calc.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
