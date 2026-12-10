@@ -66,6 +66,7 @@
     const insuranceFee = data.insurance ? 37 : 0;
     const swiftFee = data.swift ? 37 : 0;
     const discountPlus = data.discount ? 300 : 0;
+    const customsDiscountPlus = data.customsDiscount ? 1000 : 0;
 
     const total =
       price +
@@ -84,7 +85,8 @@
       commissionFee +
       insuranceFee +
       swiftFee +
-      discountPlus;
+      discountPlus +
+      customsDiscountPlus;
 
     return {
       price,
@@ -104,6 +106,7 @@
       insuranceFee,
       swiftFee,
       discountPlus,
+      customsDiscountPlus,
       total: Math.round(total)
     };
   }

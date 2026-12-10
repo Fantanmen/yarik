@@ -5,7 +5,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  // Бургер меню
   const burger = document.getElementById("burger");
   const nav = document.getElementById("nav");
   if (burger && nav) {
@@ -15,7 +14,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Каталог авто
   const carsGrid = document.getElementById("cars");
   const carSelect = document.querySelector('#calcForm select[name="car"]');
   const fuelLabels = { petrol: "Бензин", diesel: "Дизель", hybrid: "Гібрид", electric: "Електро" };
@@ -55,11 +53,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Елементи калькулятора
   const form = document.getElementById("calcForm");
   const toggleDiscount = document.getElementById("toggleDiscount");
   const pillDiscount = document.getElementById("pillDiscount");
   const pillDiscountInput = document.getElementById("pillDiscountInput");
+  const toggleCustomsDiscount = document.getElementById("toggleCustomsDiscount");
+  const pillCustomsDiscount = document.getElementById("pillCustomsDiscount");
+  const pillCustomsDiscountInput = document.getElementById("pillCustomsDiscountInput");
   const toggleInsurance = document.getElementById("toggleInsurance");
   const pillSwift = document.getElementById("pillSwift");
 
@@ -82,6 +82,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if (badge) badge.textContent = checked ? "+300$" : "300$";
   }
 
+  function syncCustomsDiscountState(checked) {
+    if (toggleCustomsDiscount) toggleCustomsDiscount.checked = checked;
+    if (pillCustomsDiscountInput) pillCustomsDiscountInput.checked = checked;
+    if (pillCustomsDiscount) pillCustomsDiscount.classList.toggle("is-checked", checked);
+    const badge = document.getElementById("valCustomsDiscount");
+    if (badge) badge.textContent = "1000$";
+  }
+
   function updateCalc() {
     if (!form || !window.AutoCalc) return;
     syncFuelFields();
@@ -101,7 +109,8 @@ document.addEventListener("DOMContentLoaded", () => {
       docsFee: form.docsType.value,
       insurance: toggleInsurance ? toggleInsurance.checked : true,
       swift: swiftChecked,
-      discount: toggleDiscount ? toggleDiscount.checked : false
+      discount: toggleDiscount ? toggleDiscount.checked : false,
+      customsDiscount: toggleCustomsDiscount ? toggleCustomsDiscount.checked : false
     });
 
     document.getElementById("valAuction").textContent = fmt(res.aucFee);
@@ -134,6 +143,20 @@ document.addEventListener("DOMContentLoaded", () => {
   if (pillDiscountInput) {
     pillDiscountInput.addEventListener("change", () => {
       syncDiscountState(pillDiscountInput.checked);
+      updateCalc();
+    });
+  }
+
+  if (toggleCustomsDiscount) {
+    toggleCustomsDiscount.addEventListener("change", () => {
+      syncCustomsDiscountState(toggleCustomsDiscount.checked);
+      updateCalc();
+    });
+  }
+
+  if (pillCustomsDiscountInput) {
+    pillCustomsDiscountInput.addEventListener("change", () => {
+      syncCustomsDiscountState(pillCustomsDiscountInput.checked);
       updateCalc();
     });
   }
@@ -179,6 +202,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (toggleInsurance) toggleInsurance.checked = true;
     if (form.swift) form.swift.checked = true;
     syncDiscountState(false);
+    syncCustomsDiscountState(false);
     updateCalc();
   });
 
@@ -188,9 +212,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const fuel = fuelLabels[form?.fuel?.value] || "";
     const year = form?.year?.value || "";
     const vol = form?.fuel?.value === "electric" ? `${form?.battery?.value} кВт·год` : `${form?.volume?.value} л`;
-    const disc = toggleDiscount?.checked ? " (зі знижкою +300$)" : "";
+    const extras = [];
+    if (toggleDiscount?.checked) extras.push("знижка +300$");
+    if (toggleCustomsDiscount?.checked) extras.push("знижка на розмитнення 1000$");
+    const extraStr = extras.length ? ` (${extras.join(", ")})` : "";
     if (wish) {
-      wish.value = `Розрахунок з калькулятора: ${year} р., ${fuel}, ${vol}, ставка ${form?.price?.value}$. Підсумок під ключ: ${total}${disc}.`;
+      wish.value = `Розрахунок з калькулятора: ${year} р., ${fuel}, ${vol}, ставка ${form?.price?.value}$. Підсумок під ключ: ${total}${extraStr}.`;
     }
   });
 
@@ -214,5 +241,6 @@ ${fd.get("wish")}`);
   }
 
   syncDiscountState(false);
+  syncCustomsDiscountState(false);
   updateCalc();
 });
